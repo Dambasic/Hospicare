@@ -105,8 +105,6 @@ export function InteractiveBottleShowcase() {
             <p className="text-base text-[#52677D] leading-relaxed">
               Select a therapeutic or supply group to preview verified Hospicare
               Health Solutions listings inside our clinical glass vial display.
-              Click any item on the label to view full details and send an
-              enquiry.
             </p>
 
             {/* Interactive Pill Tabs */}
@@ -175,16 +173,6 @@ export function InteractiveBottleShowcase() {
                 <span className="block text-xs font-bold text-[#123B67]">65 Verified Items</span>
                 <span className="block text-[10px] text-[#52677D]">Pharma &amp; Surgical</span>
               </div>
-            </motion.div>
-
-            {/* Floating mini accent badge bottom-left */}
-            <motion.div
-              animate={{ y: [0, 8, 0] }}
-              transition={{ duration: 5.6, repeat: Infinity, ease: 'easeInOut', delay: 0.6 }}
-              className="hidden sm:flex items-center gap-2.5 absolute bottom-16 left-2 lg:left-0 z-20 rounded-2xl bg-[#123B67] text-white px-4 py-2.5 shadow-[0_14px_30px_rgba(18,59,103,0.22)]"
-            >
-              <Sparkles className="h-4 w-4 text-[#16B6B0]" />
-              <span className="text-xs font-semibold">Click any label item</span>
             </motion.div>
 
             {/* THE GLASS VIAL / BOTTLE */}
