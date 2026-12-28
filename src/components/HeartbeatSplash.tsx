@@ -2,13 +2,10 @@ import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { COMPANY } from '../config/company'
 
-const SESSION_KEY = 'hospicare_intro_played'
-
 export function HeartbeatSplash() {
   const [phase, setPhase] = useState<'pump' | 'expand' | 'done'>(() => {
     if (typeof window === 'undefined') return 'done'
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return 'done'
-    if (sessionStorage.getItem(SESSION_KEY) === '1') return 'done'
     return 'pump'
   })
 
@@ -24,7 +21,6 @@ export function HeartbeatSplash() {
     }, 1550)
 
     const doneTimer = window.setTimeout(() => {
-      sessionStorage.setItem(SESSION_KEY, '1')
       setPhase('done')
       document.body.style.overflow = prevOverflow
     }, 2350)
@@ -37,7 +33,6 @@ export function HeartbeatSplash() {
   }, [phase === 'done'])
 
   const skipIntro = () => {
-    sessionStorage.setItem(SESSION_KEY, '1')
     setPhase('done')
   }
 
