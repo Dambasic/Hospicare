@@ -34,7 +34,7 @@ export const COMPANY = {
     ] as ContactPerson[],
     phoneDisplay: '+91 91123 36535',
     phoneHref: 'tel:+919112336535',
-    whatsappNumber: '919112336535', // Primary WhatsApp (Devashish Raut)
+    whatsappNumber: '917276046461', // Primary WhatsApp redirect (+91 72760 46461)
     email: 'hospicarehealthsolutions@gmail.com',
   },
 
