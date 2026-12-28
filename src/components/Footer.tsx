@@ -161,11 +161,31 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 pt-6 border-t border-white/12 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/55">
-          <p>© {year} {COMPANY.name}. All rights reserved.</p>
-          <p className="text-center sm:text-right">
-            Product information is for professional reference only. Medicines should be used only under qualified medical supervision.
-          </p>
+        <div className="mt-12 pt-6 border-t border-white/12 flex flex-col md:flex-row items-center justify-between gap-5 text-xs text-white/55">
+          <div className="text-center md:text-left space-y-1">
+            <p>© {year} {COMPANY.name}. All rights reserved.</p>
+            <p>
+              Product information is for professional reference only. Medicines should be used only under qualified medical supervision.
+            </p>
+          </div>
+
+          <a
+            href="https://pehchaandigital.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-3 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 hover:border-white/30 px-4 py-2 transition-all shrink-0"
+            aria-label="Website designed and developed by Pehchaan Digital"
+          >
+            <span className="text-[11px] font-medium text-white/65 group-hover:text-white/90 transition-colors">
+              Designed &amp; Built by
+            </span>
+            <img
+              src="/images/brand/pehchaan-digital-logo.png"
+              alt="Pehchaan Digital"
+              loading="lazy"
+              className="h-6 w-auto object-contain opacity-95 group-hover:opacity-100 transition-opacity"
+            />
+          </a>
         </div>
       </div>
     </footer>
