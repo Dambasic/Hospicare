@@ -1,10 +1,13 @@
 /**
- * Hospicare Health Solutions — Editable Company Configuration
- * -----------------------------------------------------------
- * Update the placeholder contact details below with your verified
- * business phone number, WhatsApp number, email address, and office
- * address before publishing the live website.
+ * Hospicare Health Solutions — Official Company Configuration
  */
+
+export interface ContactPerson {
+  name: string
+  phoneDisplay: string
+  phoneHref: string
+  whatsappNumber: string
+}
 
 export const COMPANY = {
   name: 'Hospicare Health Solutions',
@@ -14,29 +17,40 @@ export const COMPANY = {
     'Supplying dependable pharmaceutical products, medical supplies, surgical consumables, and hospital essentials to healthcare professionals, clinics, pharmacies, and institutional buyers.',
   websiteUrl: 'https://hospicarehealthsolutions.com',
 
-  // Editable Contact Placeholders — replace with official details
   contact: {
-    phoneDisplay: '+91 [PHONE NUMBER]',
-    phoneHref: 'tel:+910000000000',
-    whatsappNumber: '910000000000', // Digits only with country code, e.g. '9198XXXXXXXX'
-    email: 'enquiries@[YOUR-DOMAIN].com',
-    addressLine1: '[Street / Building Name]',
-    addressLine2: '[Area / Locality]',
-    cityStatePin: '[City, State – PIN Code]',
-    businessHours: '[Business Hours, e.g. Mon – Sat, 9:30 AM – 6:30 PM]',
+    contacts: [
+      {
+        name: 'Devashish Raut',
+        phoneDisplay: '+91 91123 36535',
+        phoneHref: 'tel:+919112336535',
+        whatsappNumber: '919112336535',
+      },
+      {
+        name: 'Tanay Utekar',
+        phoneDisplay: '+91 72760 46461',
+        phoneHref: 'tel:+917276046461',
+        whatsappNumber: '917276046461',
+      },
+    ] as ContactPerson[],
+    phoneDisplay: '+91 91123 36535',
+    phoneHref: 'tel:+919112336535',
+    whatsappNumber: '919112336535', // Primary WhatsApp (Devashish Raut)
+    email: 'hospicarehealthsolutions@gmail.com',
   },
 
-  // Placeholder notice flag — set to false once real details are entered
-  usingPlaceholderContact: true,
+  usingPlaceholderContact: false,
 
   logo: '/images/brand/hospicare-logo.png',
   defaultWhatsAppMessage:
     'Hello Hospicare Health Solutions, I would like to enquire about your products.',
 } as const
 
-export function buildWhatsAppUrl(customMessage?: string): string {
+export function buildWhatsAppUrl(
+  customMessage?: string,
+  whatsappNumber: string = COMPANY.contact.whatsappNumber
+): string {
   const message = customMessage ?? COMPANY.defaultWhatsAppMessage
-  return `https://wa.me/${COMPANY.contact.whatsappNumber}?text=${encodeURIComponent(message)}`
+  return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`
 }
 
 export function buildProductWhatsAppUrl(productName: string, category?: string): string {

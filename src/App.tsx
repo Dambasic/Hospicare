@@ -4,6 +4,7 @@ import { Navbar } from './components/Navbar'
 import { Footer } from './components/Footer'
 import { ScrollToTop } from './components/ScrollToTop'
 import { ScrollProgress } from './components/ScrollProgress'
+import { HeartbeatSplash } from './components/HeartbeatSplash'
 import { HomePage } from './pages/HomePage'
 import { AboutPage } from './pages/AboutPage'
 import { ProductsPage } from './pages/ProductsPage'
@@ -16,6 +17,7 @@ export function App() {
   return (
     <MotionConfig reducedMotion="user">
       <BrowserRouter>
+        <HeartbeatSplash />
         <ScrollToTop />
         <ScrollProgress />
         <div className="flex min-h-screen flex-col bg-white text-[#172C42]">

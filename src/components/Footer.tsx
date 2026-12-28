@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { MessageCircle, Mail, Phone, MapPin, ArrowUpRight } from 'lucide-react'
+import { MessageCircle, Mail, Phone, ArrowUpRight } from 'lucide-react'
 import { COMPANY, buildWhatsAppUrl } from '../config/company'
 
 const QUICK_LINKS = [
@@ -121,28 +121,26 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Contact Placeholders */}
+          {/* Contact Information */}
           <div className="lg:col-span-3">
             <h3 className="font-[var(--font-display)] text-sm font-bold uppercase tracking-wider text-white mb-5">
               Contact Information
             </h3>
             <ul className="space-y-4 text-sm text-white/75">
-              <li className="flex items-start gap-3">
-                <MapPin className="h-4 w-4 text-[#16B6B0] mt-0.5 shrink-0" />
-                <span>
-                  {COMPANY.contact.addressLine1}
-                  <br />
-                  {COMPANY.contact.addressLine2}
-                  <br />
-                  {COMPANY.contact.cityStatePin}
-                </span>
-              </li>
-              <li className="flex items-center gap-3">
-                <Phone className="h-4 w-4 text-[#16B6B0] shrink-0" />
-                <a href={COMPANY.contact.phoneHref} className="hover:text-white transition-colors">
-                  {COMPANY.contact.phoneDisplay}
-                </a>
-              </li>
+              {COMPANY.contact.contacts.map((person) => (
+                <li key={person.phoneDisplay} className="flex items-start gap-3">
+                  <Phone className="h-4 w-4 text-[#16B6B0] mt-0.5 shrink-0" />
+                  <div>
+                    <a
+                      href={person.phoneHref}
+                      className="block font-semibold text-white hover:text-[#16B6B0] transition-colors"
+                    >
+                      {person.phoneDisplay}
+                    </a>
+                    <span className="text-xs text-white/60">{person.name}</span>
+                  </div>
+                </li>
+              ))}
               <li className="flex items-center gap-3">
                 <Mail className="h-4 w-4 text-[#16B6B0] shrink-0" />
                 <a
@@ -153,11 +151,6 @@ export function Footer() {
                 </a>
               </li>
             </ul>
-            {COMPANY.usingPlaceholderContact && (
-              <p className="mt-4 text-[11px] text-white/45 leading-relaxed">
-                Contact placeholders configured in <code className="text-white/65">src/config/company.ts</code>.
-              </p>
-            )}
           </div>
         </div>
 

@@ -3,11 +3,8 @@ import { useSearchParams } from 'react-router-dom'
 import {
   Phone,
   Mail,
-  MapPin,
-  Clock,
   MessageCircle,
   Send,
-  AlertCircle,
 } from 'lucide-react'
 import { PageMeta } from '../components/PageMeta'
 import { PRODUCTS } from '../data/products'
@@ -99,78 +96,64 @@ export function ContactPage() {
 
       <section className="py-16 bg-[#F3F8FC]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
-          {/* Placeholder Notice Banner (editable via src/config/company.ts) */}
-          {COMPANY.usingPlaceholderContact && (
-            <div className="rounded-2xl bg-amber-50 border border-amber-200 px-5 py-4 flex items-start gap-3 text-amber-900">
-              <AlertCircle className="h-5 w-5 text-amber-600 shrink-0 mt-0.5" />
-              <p className="text-xs sm:text-sm leading-relaxed">
-                <strong>Editable Contact Configuration:</strong> Placeholder
-                contact details are currently displayed below. Update{' '}
-                <code className="font-semibold bg-amber-100 px-1.5 py-0.5 rounded">
-                  src/config/company.ts
-                </code>{' '}
-                with your official phone number, WhatsApp number, email address,
-                and business address.
-              </p>
-            </div>
-          )}
-
           {/* Contact Details Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            <div className="bg-white rounded-2xl border border-[#DCE7F2] p-6 shadow-sm">
-              <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#EAF3FA] text-[#087EBB] mb-4">
-                <Phone className="h-5 w-5" />
-              </div>
-              <h2 className="font-[var(--font-display)] text-base font-bold text-[#123B67]">
-                Phone
-              </h2>
-              <a
-                href={COMPANY.contact.phoneHref}
-                className="mt-1.5 block text-sm text-[#52677D] hover:text-[#087EBB] transition-colors"
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {COMPANY.contact.contacts.map((person) => (
+              <div
+                key={person.phoneDisplay}
+                className="bg-white rounded-2xl border border-[#DCE7F2] p-6 shadow-sm flex flex-col justify-between"
               >
-                {COMPANY.contact.phoneDisplay}
-              </a>
-            </div>
-
-            <div className="bg-white rounded-2xl border border-[#DCE7F2] p-6 shadow-sm">
-              <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#EAF3FA] text-[#087EBB] mb-4">
-                <Mail className="h-5 w-5" />
+                <div>
+                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#EAF3FA] text-[#087EBB] mb-4">
+                    <Phone className="h-5 w-5" />
+                  </div>
+                  <h2 className="font-[var(--font-display)] text-lg font-bold text-[#123B67]">
+                    {person.name}
+                  </h2>
+                  <a
+                    href={person.phoneHref}
+                    className="mt-1 block text-base font-semibold text-[#172C42] hover:text-[#087EBB] transition-colors"
+                  >
+                    {person.phoneDisplay}
+                  </a>
+                </div>
+                <a
+                  href={buildWhatsAppUrl(COMPANY.defaultWhatsAppMessage, person.whatsappNumber)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#3e8d47] hover:text-[#123B67] transition-colors"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  Chat on WhatsApp →
+                </a>
               </div>
-              <h2 className="font-[var(--font-display)] text-base font-bold text-[#123B67]">
-                Email
-              </h2>
+            ))}
+
+            <div className="bg-white rounded-2xl border border-[#DCE7F2] p-6 shadow-sm flex flex-col justify-between">
+              <div>
+                <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#EAF3FA] text-[#087EBB] mb-4">
+                  <Mail className="h-5 w-5" />
+                </div>
+                <h2 className="font-[var(--font-display)] text-lg font-bold text-[#123B67]">
+                  Official Email
+                </h2>
+                <a
+                  href={`mailto:${COMPANY.contact.email}`}
+                  className="mt-1 block text-sm font-semibold text-[#172C42] hover:text-[#087EBB] transition-colors break-all"
+                >
+                  {COMPANY.contact.email}
+                </a>
+              </div>
               <a
-                href={`mailto:${COMPANY.contact.email}`}
-                className="mt-1.5 block text-sm text-[#52677D] hover:text-[#087EBB] transition-colors break-all"
+                href={buildMailtoUrl(
+                  'General Enquiry — Hospicare Health Solutions',
+                  COMPANY.defaultWhatsAppMessage
+                )}
+                className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#087EBB] hover:text-[#123B67] transition-colors"
               >
-                {COMPANY.contact.email}
+                <Mail className="h-4 w-4" />
+                Compose Email →
               </a>
-            </div>
-
-            <div className="bg-white rounded-2xl border border-[#DCE7F2] p-6 shadow-sm">
-              <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#EAF3FA] text-[#087EBB] mb-4">
-                <MapPin className="h-5 w-5" />
-              </div>
-              <h2 className="font-[var(--font-display)] text-base font-bold text-[#123B67]">
-                Address
-              </h2>
-              <p className="mt-1.5 text-sm text-[#52677D] leading-relaxed">
-                {COMPANY.contact.addressLine1}
-                <br />
-                {COMPANY.contact.addressLine2}, {COMPANY.contact.cityStatePin}
-              </p>
-            </div>
-
-            <div className="bg-white rounded-2xl border border-[#DCE7F2] p-6 shadow-sm">
-              <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#62B96B]/15 text-[#3e8d47] mb-4">
-                <Clock className="h-5 w-5" />
-              </div>
-              <h2 className="font-[var(--font-display)] text-base font-bold text-[#123B67]">
-                Business Hours
-              </h2>
-              <p className="mt-1.5 text-sm text-[#52677D] leading-relaxed">
-                {COMPANY.contact.businessHours}
-              </p>
             </div>
           </div>
 
