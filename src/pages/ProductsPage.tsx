@@ -124,7 +124,7 @@ export function ProductsPage() {
     <>
       <PageMeta
         title="Products Catalogue | Hospicare Health Solutions"
-        description="Explore all 467 pharmaceutical products, medical supplies, and surgical consumables classified by category."
+        description={`Explore all ${ALL_PRODUCTS.length} pharmaceutical products, medical supplies, and surgical consumables classified by category.`}
       />
 
       {/* Page Heading */}
@@ -174,7 +174,7 @@ export function ProductsPage() {
                   setQuery(e.target.value)
                   setVisibleCount(PAGE_SIZE)
                 }}
-                placeholder="Search any of 467 products by name, category, or composition..."
+                placeholder={`Search any of ${ALL_PRODUCTS.length} products by name, category, or composition...`}
                 aria-label="Search products"
                 className="w-full rounded-full border border-[#DCE7F2] bg-[#F3F8FC] pl-10 pr-9 py-2.5 text-sm text-[#172C42] placeholder:text-[#52677D]/75 focus:bg-white focus:border-[#087EBB] focus:outline-none focus:ring-2 focus:ring-[#087EBB]/15 transition-all"
               />

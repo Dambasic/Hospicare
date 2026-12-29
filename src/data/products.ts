@@ -1,4 +1,5 @@
 import { AMERICAN_REMEDIES_PRODUCTS } from './americanRemediesProducts'
+import { SPECIALTY_CARE_PRODUCTS } from './specialtyCareProducts'
 
 export type ProductType = 'pharmaceutical' | 'medical-surgical'
 
@@ -42,7 +43,7 @@ export interface Product {
   variant?: string
   image: string
   featured?: boolean
-  catalogueSource: 'hospicare-pharma' | 'hospicare-medical' | 'american-remedies'
+  catalogueSource: 'hospicare-pharma' | 'hospicare-medical' | 'american-remedies' | 'specialty-care'
   /** Notes whether packaging artwork is cropped from the supplied catalogue */
   imageKind?: 'catalogue-artwork' | 'studio-product'
 }
@@ -974,21 +975,24 @@ export const AR_FILTER_CATEGORIES: { slug: CategorySlug; label: string }[] = [
   { slug: 'ar-oncology-products', label: 'Oncology Products' },
 ]
 
-export const ALL_PRODUCTS: Product[] = [...PRODUCTS, ...AMERICAN_REMEDIES_PRODUCTS]
+export const ALL_PRODUCTS: Product[] = [
+  ...PRODUCTS,
+  ...SPECIALTY_CARE_PRODUCTS,
+  ...AMERICAN_REMEDIES_PRODUCTS,
+]
 
 export function getProductById(id: string): Product | undefined {
   return ALL_PRODUCTS.find((p) => p.id === id)
 }
 
 export function getRelatedProducts(product: Product, limit = 4): Product[] {
-  const pool = product.catalogueSource === 'american-remedies' ? AMERICAN_REMEDIES_PRODUCTS : PRODUCTS
-  const sameCategory = pool.filter(
+  const sameCategory = ALL_PRODUCTS.filter(
     (p) => p.id !== product.id && p.category === product.category
   )
   if (sameCategory.length >= limit) {
     return sameCategory.slice(0, limit)
   }
-  const sameType = pool.filter(
+  const sameType = ALL_PRODUCTS.filter(
     (p) =>
       p.id !== product.id &&
       p.category !== product.category &&
