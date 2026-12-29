@@ -13,6 +13,7 @@ import {
   type ProductType,
 } from '../data/products'
 import { buildWhatsAppUrl } from '../config/company'
+import { smartSearchProducts } from '../utils/smartSearch'
 
 const PAGE_SIZE = 24
 
@@ -78,27 +79,16 @@ export function ProductsPage() {
   )
 
   const filteredProducts = useMemo(() => {
-    const q = query.trim().toLowerCase()
-    return ALL_PRODUCTS.filter((product) => {
+    const byFilters = ALL_PRODUCTS.filter((product) => {
       if (selectedType !== 'all' && product.productType !== selectedType) {
         return false
       }
       if (selectedCategory !== 'all' && !product.categories.includes(selectedCategory)) {
         return false
       }
-      if (q) {
-        const haystack = [
-          product.name,
-          product.category,
-          product.description,
-          product.composition ?? '',
-        ]
-          .join(' ')
-          .toLowerCase()
-        return haystack.includes(q)
-      }
       return true
     })
+    return smartSearchProducts(byFilters, query)
   }, [query, selectedType, selectedCategory])
 
   const displayedProducts = useMemo(
@@ -174,7 +164,7 @@ export function ProductsPage() {
                   setQuery(e.target.value)
                   setVisibleCount(PAGE_SIZE)
                 }}
-                placeholder={`Search any of ${ALL_PRODUCTS.length} products by name, category, or composition...`}
+                placeholder="Type any letters, partial name, or composition (e.g. kpn, mero, dsr, 625)..."
                 aria-label="Search products"
                 className="w-full rounded-full border border-[#DCE7F2] bg-[#F3F8FC] pl-10 pr-9 py-2.5 text-sm text-[#172C42] placeholder:text-[#52677D]/75 focus:bg-white focus:border-[#087EBB] focus:outline-none focus:ring-2 focus:ring-[#087EBB]/15 transition-all"
               />
